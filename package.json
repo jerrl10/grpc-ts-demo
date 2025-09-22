@@ -1,0 +1,27 @@
+{
+  "name": "grpc-ts-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "gen:unix": "protoc --plugin=protoc-gen-ts_proto=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_out=src/gen --ts_proto_opt=outputServices=grpc-js,useOptionals=messages --proto_path=./proto $(find proto -name \"*.proto\")",
+    "gen": "npm run gen:unix",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:client": "tsx src/client.ts",
+    "build": "tsc -p tsconfig.json",
+    "start:server": "node dist/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "ts-proto": "^2.7.7",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
